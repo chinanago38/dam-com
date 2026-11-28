@@ -129,3 +129,8 @@ footer.site p{margin:.5em 0}
 .cardimg-row{display:flex;gap:10px;flex-wrap:wrap}
 .cardimg-row img{width:calc(50% - 5px);max-width:320px;height:auto;border-radius:6px;box-shadow:0 2px 8px rgba(0,0,0,.15);background:#fff}
 .cardimg figcaption{font-size:.76rem;color:var(--sub);margin-top:8px;line-height:1.6}
+/* フッターの右端のちんあなごマーク（2026-11-29） */
+footer.site .foot{display:flex;align-items:flex-end;gap:16px}
+footer.site .ft{flex:1;min-width:0}
+footer.site .mark{flex:none;width:80px;height:80px;display:block;filter:drop-shadow(0 0 1px #fff) drop-shadow(0 0 1px #fff)}
+@media(max-width:640px){footer.site .mark{width:64px;height:64px}}

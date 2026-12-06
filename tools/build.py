@@ -15,7 +15,7 @@ CSS = "/assets/style.css?v=20261129a"
 TYPE_SLUG = {"アーチ式コンクリートダム": "arch", "重力式コンクリートダム": "gravity", "ロックフィルダム": "rockfill"}
 TYPE_DESC = {
     "arch": "アーチ式コンクリートダムは、上から見ると上流側にふくらんだ弓のような形をしたダムです。水の力をアーチの形で両岸の岩盤に伝えて支えるので、コンクリートの量が少なく、薄くて優美な姿になります。両岸が固い岩でできた、深くて狭い谷に向いています。",
-    "gravity": "重力式コンクリートダムは、コンクリートの重さそのもので水の力に耐えるダムです。断面は台形に近く、どっしりとした姿が特徴です。地盤の条件に合わせやすく、日本でいちばん多く造られている形式です。",
+    "gravity": "重力式コンクリートダムは、コンクリートの重さそのもので水の力に耐えるダムです。断面は台形に近く、どっしりとした姿が特徴です。地盤の条件に合わせやすく、日本でいちばん多く造られている形式です。高さ上位50のダムのうち22基がこの形式で、いちばん高いのは奥只見ダム（157.0m・全国5位）です。日本でいちばん高いダムは黒部ダム（186.0m）ですが、こちらはアーチ式です。",
     "rockfill": "ロックフィルダムは、岩や石を台形に積み上げて造るダムです。中心部に粘土などの水を通しにくい層を入れて、水をせき止めます。近くで材料の岩が手に入る場所や、地盤がコンクリートダムに向かない場所で造られます。斜面に石が並ぶ、山のような姿が特徴です。",
 }
 TYPE_NAME = {"arch": "アーチ式コンクリートダム", "gravity": "重力式コンクリートダム", "rockfill": "ロックフィルダム"}
@@ -430,10 +430,23 @@ def main():
   <p>日本の高いダム上位50に入っている{TYPE_NAME[ts]}は{len(lst)}基です。この{len(lst)}基の高さの平均は約{sum(hs)/len(hs):.0f}m、堤頂長（ダムのいちばん上の長さ）の平均は約{sum(ls)/len(ls):.0f}mです。</p>
   <p>いちばん長いのは{esc(lmax["name"])}の{esc(lmax["length"])}、いちばん短いのは{esc(lmin["name"])}の{esc(lmin["length"])}です。堤頂長を高さで割ると、平均で約{ratio:.1f}倍になります。この数字が大きいほど、高さに比べて横に長いダムということです。{"アーチ式は狭い谷に造るので、高さのわりに短いダムが多いのが特徴です。" if ts=="arch" else ("重力式は、アーチ式より横に長く、ロックフィルより短い、中間の形のダムが多くなっています。" if ts=="gravity" else "ロックフィルは幅の広い谷にも造れるので、高さのわりに長いダムが多いのが特徴です。")}</p>
 """
+        front = ""
+        if ts == "gravity":
+            # 「高いダム」で探す人向け：全体の上位10と形式を、本文の前のほうで答える（12/6）
+            top10 = sorted(rows, key=lambda x: x["rank"])[:10]
+            t10 = "".join(f'<tr><td>{x["rank"]}位</td><td>{dam_link(x)}</td><td>{esc(x["height"])}</td><td>{esc(TYPE_NAME[x["tslug"]])}</td></tr>' for x in top10)
+            n10 = sum(1 for x in top10 if x["tslug"] == "gravity")
+            front = f"""  <h2>日本の高いダム上位10と形式（重力式は{n10}基）</h2>
+  <p>日本の高いダムの順位は、堤高（ダムの底から上までの高さ）で決まります。上位10のダムのうち、重力式コンクリートダムは{n10}基です。重力式でいちばん高い奥只見ダムは全体で5位で、宮ヶ瀬ダム・浦山ダム・佐久間ダムも上位10に入っています。1位の黒部ダムはアーチ式です。50位までの順位は<a href="/ranking/">堤高ランキング</a>で見られます。</p>
+  <table>
+    <thead><tr><th>順位</th><th>ダム名</th><th>堤高</th><th>形式</th></tr></thead>
+    <tbody>{t10}</tbody>
+  </table>
+"""
         from collections import Counter
         pc = Counter()
         for x in lst:
-            for pref in dict.fromkeys(re.findall(r"(北海道|東京都|大阪府|京都府|\S{2,3}県)", x["location"])):
+            for pref in x["prefs"]:
                 pc[pref] += 1
         prefs = "、".join(f"{k}（{v}基）" for k, v in sorted(pc.items(), key=lambda kv: (-kv[1], kv[0])))
         top = sorted(lst, key=lambda x: -float(x["height"].rstrip("m")))[:3]
@@ -441,10 +454,10 @@ def main():
   <p>上位50に入っている{TYPE_NAME[ts]}を、所在地の都道府県ごとに数えると、{prefs}です（2つの県にまたがるダムは、両方の県に数えています）。</p>
   <p>この中で高さの上位3つは、{"、".join(f"{dam_link(x)}（{esc(x['height'])}）" for x in top)}です。出かける前には、各ダムのページで見学できる時期や行き方を確かめてください。</p>
 """
-        body = f"""  <h1>{TYPE_NAME[ts]}とは｜特徴と代表的なダム</h1>
+        body = f"""  <h1>{TYPE_NAME[ts]}とは｜{"日本一高い重力式は奥只見ダム・" if ts == "gravity" else ""}特徴と代表的なダム</h1>
   <p class="updated">最終確認日：{DATE_JA}</p>
   <p>{TYPE_DESC[ts]}</p>
-  <h2>見分け方のポイント</h2>
+{front}  <h2>見分け方のポイント</h2>
   {"<p>上から見て、ダムが上流に向かって弓なりに曲がっていればアーチ式です。下流から見上げると、壁が薄く、両側の山に食い込むように見えます。</p>" if ts=="arch" else ("<p>ダムの壁がまっすぐで、下流側が急な斜面のコンクリートになっています。横から見ると、厚みのある台形をしています。</p>" if ts=="gravity" else "<p>コンクリートの壁ではなく、岩や石が積まれたなだらかな斜面に見えます。ダムというより、大きな土手や山のように見えるのが特徴です。</p>")}
 {TYPE_EXTRA[ts]}
 {TYPE_FEATURED[ts]}
@@ -456,7 +469,7 @@ def main():
   </table>
   <p>ほかの形式は<a href="/keishiki/">ダムの形式の見分け方</a>で紹介しています。</p>
 {SOURCE_HTML}"""
-        write(f"/keishiki/{ts}/", page(f"{TYPE_NAME[ts]}とは｜特徴・見分け方・代表的なダム｜ダム.com", f"{TYPE_NAME[ts]}の仕組みと見分け方、日本の高いダムのうちこの形式のダムをまとめました。", f"/keishiki/{ts}/", body, [("ダム.com", "/"), ("ダムの形式", "/keishiki/"), (TYPE_NAME[ts], None)]))
+        write(f"/keishiki/{ts}/", page(f"{TYPE_NAME[ts]}とは｜{'日本一高い重力式は奥只見ダム157m・特徴と見分け方' if ts == 'gravity' else '特徴・見分け方・代表的なダム'}｜ダム.com", ("重力式コンクリートダムとは、コンクリートの重さで水の力に耐えるダムです。日本の高いダム上位50のうち22基がこの形式で、いちばん高いのは奥只見ダム（157.0m・全国5位）。高いダム上位10と形式、特徴と見分け方、一覧をまとめました。" if ts == "gravity" else f"{TYPE_NAME[ts]}の仕組みと見分け方、日本の高いダムのうちこの形式のダムをまとめました。"), f"/keishiki/{ts}/", body, [("ダム.com", "/"), ("ダムの形式", "/keishiki/"), (TYPE_NAME[ts], None)]))
         count += 1
         cards += f'<a class="card" href="/keishiki/{ts}/"><strong>{TYPE_NAME[ts]}</strong><small>上位50のうち{len(lst)}基</small></a>'
     rep = ""

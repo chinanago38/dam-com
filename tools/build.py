@@ -165,6 +165,8 @@ TYPE_FEATURED = {
 
 PREF_ORDER = ["北海道","青森県","岩手県","宮城県","秋田県","山形県","福島県","茨城県","栃木県","群馬県","埼玉県","千葉県","東京都","神奈川県","新潟県","富山県","石川県","福井県","山梨県","長野県","岐阜県","静岡県","愛知県","三重県","滋賀県","京都府","大阪府","兵庫県","奈良県","和歌山県","鳥取県","島根県","岡山県","広島県","山口県","徳島県","香川県","愛媛県","高知県","福岡県","佐賀県","長崎県","熊本県","大分県","宮崎県","鹿児島県","沖縄県"]
 
+# GA4（このサイトの登録・2026-12-14 台帳237）
+GA = """<script async src="https://www.googletagmanager.com/gtag/js?id=G-S1TLRGGQ4B"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-S1TLRGGQ4B');</script>"""
 def esc(s):
     return html.escape(s, quote=True)
 
@@ -181,6 +183,7 @@ def page(title, desc, canonical, body, crumbs):
 <link rel="stylesheet" href="{CSS}">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1061443138303693"
      crossorigin="anonymous"></script>
+{GA}
 </head>
 <body>
 <header class="site"><div class="wrap">

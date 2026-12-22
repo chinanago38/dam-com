@@ -1,4 +1,5 @@
 # HANDOFF
+- 2026-12-23 全ページに見えるパンくず（帯のすぐ下）と構造化データ（BreadcrumbList・WebPage、トップは WebSite・Organization）を入れた。印は class="pkz"・id="pkz-css"・id="pkz-ld"＝作り直しで消さない（build.js の最後で写す・push-files も写す）。道具と使い方：PC の D:/claudecode-work/pankuzu-1222/progress.md。次：なし。
 - 2026-12-14 GA4（G-S1TLRGGQ4B）を全部の面に入れ、プライバシーの文を GA4 を使う形に直して公開した（tools/build.py も直した・IndexNow は送っていない・台帳237）。次：数字が届くかを GA4 で確かめる。
 - 2026-12-14 ファビコンをちんあなご（2匹）に統一（台帳238・favicon.ico と apple-touch-icon.png を追加）。次：Google の読み直し待ち。
 - 2026-12-06 課題の席：/keishiki/gravity/ を「重力式コンクリートダム」「高いダム」の答えを前に出す形に（冒頭に奥只見157m・黒部186mアーチ式、上位10と形式の表、題・説明・h1）。都道府県の数え方の不具合（「・埼玉県」の二重）も直した。生成元 tools/build.py を直したので build.py を回すと index.html・sitemap.xml・yuki-no-kairo が手書きから上書きされる＝回したら git checkout で戻すこと。次：なし。

@@ -1,4 +1,5 @@
 # HANDOFF
+- 2026-12-23 フッターのちんあなご編集部のマークに、トップ（/）へのリンク（class="mark-top"・読み上げ「トップへ」）を付けた（運営者の OK・作る元と本番の全ページ・大きさと位置は同じ）。次：なし
 - 2026-12-23 全ページに見えるパンくず（帯のすぐ下）と構造化データ（BreadcrumbList・WebPage、トップは WebSite・Organization）を入れた。印は class="pkz"・id="pkz-css"・id="pkz-ld"＝作り直しで消さない（build.js の最後で写す・push-files も写す）。道具と使い方：PC の D:/claudecode-work/pankuzu-1222/progress.md。次：なし。
 - 2026-12-14 GA4（G-S1TLRGGQ4B）を全部の面に入れ、プライバシーの文を GA4 を使う形に直して公開した（tools/build.py も直した・IndexNow は送っていない・台帳237）。次：数字が届くかを GA4 で確かめる。
 - 2026-12-14 ファビコンをちんあなご（2匹）に統一（台帳238・favicon.ico と apple-touch-icon.png を追加）。次：Google の読み直し待ち。

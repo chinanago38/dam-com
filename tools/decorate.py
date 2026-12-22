@@ -171,7 +171,7 @@ def process(path, dams, photos=None):
     s = open(path, encoding="utf-8").read()
     s = re.sub(r"/assets/style\.css\?v=[0-9a-z]+", f"/assets/style.css?v={CSS_VER}", s)
     if "chinanago-mark" not in s:
-        s = re.sub(r'<footer class="site"><div class="wrap">(.*?)</div></footer>', lambda mm: '<footer class="site"><div class="wrap foot"><div class="ft">' + mm.group(1) + '</div><img class="mark" src="/assets/chinanago-mark.webp" width="80" height="80" alt="ちんあなご編集部のマーク" loading="lazy" decoding="async"></div></footer>', s, count=1, flags=re.S)
+        s = re.sub(r'<footer class="site"><div class="wrap">(.*?)</div></footer>', lambda mm: '<footer class="site"><div class="wrap foot"><div class="ft">' + mm.group(1) + '</div><a class="mark-top" href="/" aria-label="トップへ" style="display:block;flex:none;margin:0;padding:0;border:0;background:none;line-height:0"><img class="mark" src="/assets/chinanago-mark.webp" width="80" height="80" alt="ちんあなご編集部のマーク" loading="lazy" decoding="async"></a></div></footer>', s, count=1, flags=re.S)
     rel0 = os.path.relpath(path, ROOT).replace(os.sep, "/")
     slug0 = "kurobe" if rel0 == "kurobe/index.html" else "File:Damcard.jpg" if rel0 == "dam-card/index.html" else (rel0.split("/")[1] if rel0.startswith("dam/") else None)
     if rel0 == "index.html":
